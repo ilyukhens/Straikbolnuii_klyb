@@ -1,0 +1,19 @@
+<section aria-label="Внешние данные">
+  <h3>Дополнительные сведения</h3>
+  {% if extra %}
+    {% if extra.error %}
+      <p role="alert">{{ extra.error }}</p>
+    {% else %}
+      {% if extra.demo %}<strong>Учебный пример</strong>{% endif %}
+      <p>{{ extra.text }}</p>
+      {% if not extra.demo %}
+        <a href="{{ extra.url }}">{{ extra.source }}</a>
+      {% endif %}
+    {% endif %}
+  {% endif %}
+  <form method="get">
+    <button type="submit" name="extra" value="1">
+      Получить данные
+    </button>
+  </form>
+</section>

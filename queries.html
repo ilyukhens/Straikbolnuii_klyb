@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="text-warning mb-3">ТАКТИЧЕСКИЕ ЗАПРОСЫ К БАЗЕ ACCESS</h2>
+
+<div class="card tactical-card p-3 mb-4">
+    <form method="POST" class="row g-3 align-items-end">
+        <div class="col-md-6">
+            <label class="form-label">Выберите запрос:</label>
+            <select name="query_type" class="form-select">
+                <option value="q1" {% if query_type == 'q1' %}selected{% endif %}>1. Сводка заявок на игры (Игроки + Сессии + Сценарии)</option>
+                <option value="q2" {% if query_type == 'q2' %}selected{% endif %}>2. Снаряжение и товары дороже указанной цены в наличии</option>
+                <option value="q3" {% if query_type == 'q3' %}selected{% endif %}>3. Выручка магазина и проката по сотрудникам</option>
+                <option value="q4" {% if query_type == 'q4' %}selected{% endif %}>4. Журнал поставок от поставщиков</option>
+                <option value="q5" {% if query_type == 'q5' %}selected{% endif %}>5. Рейтинг бойцов по бонусам</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Мин. цена (для запроса №2):</label>
+            <input type="number" name="min_price" class="form-control" value="{{ min_price }}">
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-tactical w-100">ВЫПОЛНИТЬ ЗАПРОС</button>
+        </div>
+    </form>
+</div>
+
+<div class="card tactical-card p-3">
+    <h5 class="text-warning mb-3">{{ title }}</h5>
+    <div class="table-responsive">
+        <table class="table table-bordered table-tactical">
+            <thead>
+                <tr>
+                    {% for col in columns %}
+                    <th>{{ col }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in results %}
+                <tr>
+                    {% for cell in row %}
+                    <td>{{ cell }}</td>
+                    {% endfor %}
+                </tr>
+                {% else %}
+                <tr><td colspan="{{ columns|length }}" class="text-center text-secondary">Нет данных по выбранному запросу</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

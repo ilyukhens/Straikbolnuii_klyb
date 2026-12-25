@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card tactical-card p-4">
+            <h3 class="text-warning mb-3">РЕГИСТРАЦИЯ БОЙЦА / КОМАНДИРА</h3>
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Роль в системе</label>
+                    <select name="role" id="roleSelect" class="form-select" onchange="toggleAdminCode()">
+                        <option value="user">Боец (Пользователь)</option>
+                        <option value="admin">Командир (Администратор)</option>
+                    </select>
+                </div>
+                <div class="mb-3" id="adminCodeBlock" style="display: none;">
+                    <label class="form-label text-warning">Секретный код штаба (для Админа)</label>
+                    <input type="password" name="admin_code" class="form-control" placeholder="Код: STALKER2026">
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Логин (для входа)</label>
+                        <input type="text" name="username" class="form-control" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Пароль</label>
+                        <input type="password" name="password" class="form-control" required>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">ФИО (запишется в таблицу Igrok)</label>
+                    <input type="text" name="fio" class="form-control" required>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Позывной</label>
+                        <input type="text" name="pozyvnoy" class="form-control" required>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Телефон</label>
+                        <input type="text" name="telefon" class="form-control" placeholder="+79...">
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" name="email" class="form-control">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-tactical w-100">ЗАРЕГИСТРИРОВАТЬСЯ</button>
+            </form>
+        </div>
+    </div>
+</div>
+<script>
+function toggleAdminCode() {
+    const role = document.getElementById('roleSelect').value;
+    document.getElementById('adminCodeBlock').style.display = (role === 'admin') ? 'block' : 'none';
+}
+</script>
+{% endblock %}

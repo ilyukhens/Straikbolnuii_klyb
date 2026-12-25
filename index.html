@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="tactical-card mb-4">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <div>
+            <h1 class="text-warning mb-1">БОЕВОЕ РАСПИСАНИЕ (АФИША ИГР)</h1>
+            <p class="text-secondary mb-0">Актуальные тактические операции клуба.</p>
+        </div>
+        {% if weather %}
+        <div class="badge">
+            ☁ МЕТЕОСВОДКА ПОЛИГОНА: {{ weather.get('text') or weather.get('error') }}
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="row">
+    {% for s in sessii %}
+    <div class="col-md-4 mb-4">
+        <div class="tactical-card">
+            <div class="card-header">
+                <span class="text-warning"><strong>ПОЛИГОН №{{ s['НомерПолигона'] }}</strong></span>
+                <span class="badge">{{ s['ВозрастноеОграничение'] }}</span>
+            </div>
+            <h4 class="text-warning">{{ s['Название'] }}</h4>
+            <p class="small text-secondary mb-2">Тип: {{ s['ТипИгры'] }} | Длительность: {{ s['Продолжительность'] }}</p>
+            <hr>
+            <p class="mb-1"><strong>📅 Дата и время:</strong> {{ s['ДатаВремя'] }}</p>
+            <p class="mb-3">
+                <strong>💰 Взнос:</strong> {{ s['БазоваяСтоимость'] | money }} руб.
+                {% if s.get('ЦенаUSD') %}
+                <span class="small text-secondary">({{ s['ЦенаUSD'] }})</span>
+                {% endif %}
+            </p>
+
+            {% if session.get('role') == 'user' %}
+            <form action="{{ url_for('book_game', sessiya_id=s['КодСессии']) }}" method="POST">
+                <div class="input-group">
+                    <input type="text" name="komanda" class="form-control" placeholder="Название команды (необяз.)">
+                    <button type="submit" class="btn btn-tactical">Записаться</button>
+                </div>
+            </form>
+            {% elif not session.get('username') %}
+            <a href="{{ url_for('login') }}" class="btn btn-sm btn-outline-warning w-100">Войдите для записи</a>
+            {% endif %}
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12">
+        <div class="alert">Запланированных игр пока нет.</div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

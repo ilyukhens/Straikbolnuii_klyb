@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="tactical-card">
+    <div class="card-header">
+        <div>
+            <h2 class="text-warning mb-0">{{ table_title }}</h2>
+        </div>
+        <span class="badge">Записей: {{ rows|length }}</span>
+    </div>
+
+    {% if table_name == 'ZayavkaNaIgry' and session.get('role') == 'user' %}
+    <form action="{{ url_for('book_game') }}" method="POST" class="row g-2 mb-4 p-3" style="background: #0e110e; border: 1px solid var(--camo-green);">
+        <div class="col-12 mb-1"><strong class="small text-warning">⚔ ПОДАТЬ ЗАЯВКУ НА ОПЕРАЦИЮ:</strong></div>
+        <div class="col-md-5">
+            <select name="sessiya_id" class="form-select" required>
+                {% for s in available_sessions %}
+                <option value="{{ s['id'] }}">
+                    {{ s['name'] }} | Полигон №{{ s['poligon'] }} ({{ s['date'] }}) — {{ s['price'] | money }} руб.
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-4">
+            <input type="text" name="komanda" class="form-control" placeholder="Название команды (или Одиночка)">
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-tactical w-100">Записаться на игру</button>
+        </div>
+    </form>
+    {% endif %}
+
+    {% if session.get('role') == 'admin' %}
+    <form action="{{ url_for('add_record', table_name=table_name) }}" method="POST" class="row g-2 mb-4 p-3" style="background: #0e110e; border: 1px dashed var(--border);">
+        <div class="col-12 mb-1"><strong class="small text-warning">+ ДОБАВИТЬ НОВУЮ ЗАПИСЬ (РЕЖИМ КОМАНДИРА):</strong></div>
+        {% for col in columns[1:] %}
+        <div class="col-md-3">
+            <input type="text" name="{{ col }}" class="form-control" placeholder="{{ col }}" required>
+        </div>
+        {% endfor %}
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-tactical w-100">Сохранить</button>
+        </div>
+    </form>
+    {% endif %}
+
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    {% for col in columns %}
+                    <th>{{ col }}</th>
+                    {% endfor %}
+                    {% if table_name == 'TovarISnaryajenie' and session.get('role') == 'user' %}
+                    <th>Действие (Прокат / Покупка)</th>
+                    {% endif %}
+                    {% if session.get('role') == 'admin' %}
+                    <th>Управление</th>
+                    {% endif %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in rows %}
+                <tr>
+                    {% for cell in row %}
+                    <td>{{ cell | money }}</td>
+                    {% endfor %}
+
+                    {% if table_name == 'TovarISnaryajenie' and session.get('role') == 'user' %}
+                    <td>
+                        {% if row[4] > 0 %}
+                        <form action="{{ url_for('rent_item', artikul=row[0]) }}" method="POST" class="input-group">
+                            <input type="number" name="kolichestvo" value="1" min="1" max="{{ row[4] }}" class="form-control" style="width: 65px; padding: 4px 6px;">
+                            <select name="sposob_oplaty" class="form-select" style="width: 95px; padding: 4px 6px;">
+                                <option value="Карта">Карта</option>
+                                <option value="Наличка">Наличка</option>
+                            </select>
+                            <button type="submit" class="btn btn-sm btn-tactical">Арендовать</button>
+                        </form>
+                        {% else %}
+                        <span class="text-secondary small">Нет в наличии</span>
+                        {% endif %}
+                    </td>
+                    {% endif %}
+
+                    {% if session.get('role') == 'admin' %}
+                    <td>
+                        <form action="{{ url_for('delete_record', table_name=table_name, record_id=row[0]) }}" method="POST" onsubmit="return confirm('Удалить эту запись навсегда?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Удалить</button>
+                        </form>
+                    </td>
+                    {% endif %}
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="{{ columns|length + 1 }}" class="text-secondary" style="text-align: center;">Записей пока нет</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

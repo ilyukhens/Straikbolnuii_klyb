@@ -1,0 +1,17 @@
+{
+    "admin": {
+        "password": "scrypt:32768:8:1$jjPKrOqwuWOL7EtF$e948c7432a139e166c7286794f7169348ac7f4170b8af5b87b437cd4c8f202954b44b2a3bfacc5098038b7a075deb69960a4c0b4ba464e98de5544adba04e2ee",
+        "role": "admin",
+        "igrok_id": 1
+    },
+    "komar": {
+        "password": "scrypt:32768:8:1$oJ6fBiDR5sZdZATr$1ac8fee9ddf55e00551c1c60eb3b5882ad5613e768cbf2b2584d26e003608e3df8bd4eb01738274908e65666369bf36fc848a2696c0c91dddc09a2472d577e22",
+        "role": "user",
+        "igrok_id": 1
+    },
+    "Булка": {
+        "password": "scrypt:32768:8:1$I7BZ18PNBb03G0zO$86c5dd482275962ba03bb2b49b7d4939c9fd8c7cf42a0251c5373d491cdfac8de7c8c8cc48afaf47b5f5b026143ad181890321ee2ca85db3894f2bc030efdf84",
+        "role": "user",
+        "igrok_id": 3
+    }
+}

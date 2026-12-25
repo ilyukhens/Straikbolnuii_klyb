@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="text-warning mb-3">АРХИВ БАЗЫ ДАННЫХ ACCESS (ВСЕ ТАБЛИЦЫ)</h2>
+
+<ul class="nav nav-tabs mb-3" id="dbTabs" role="tablist">
+    {% set tab_names = {
+        'Igrok': 'Игроки',
+        'Sotrydnik': 'Сотрудники',
+        'Scenarii': 'Сценарии',
+        'IgrovayaSessiya': 'Игровые сессии',
+        'ZayavkaNaIgry': 'Заявки на игры',
+        'TovarISnaryajenie': 'Товар и снаряжение',
+        'Postavwik': 'Поставщики',
+        'Postavka': 'Поставки',
+        'ChekMagazinaIProkata': 'Чеки магазина/проката'
+    } %}
+    {% for t_key, t_title in tab_names.items() %}
+    <li class="nav-item">
+        <button class="nav-link {% if loop.first %}active{% endif %}" data-bs-toggle="tab" data-bs-target="#tab_{{ t_key }}">
+            {{ t_title }}
+        </button>
+    </li>
+    {% endfor %}
+</ul>
+
+<div class="tab-content tactical-card p-3">
+    {% for t_key, t_data in tables.items() %}
+    <div class="tab-pane fade {% if loop.first %}show active{% endif %}" id="tab_{{ t_key }}">
+        <h4 class="text-warning mb-3">Таблица Access: [{{ t_key }}]</h4>
+
+        {% if session.get('role') == 'admin' %}
+            {% if t_key == 'Igrok' %}
+            <form action="{{ url_for('add_record', table_name='Igrok') }}" method="POST" class="row g-2 mb-3">
+                <div class="col-md-3"><input type="text" name="fio" class="form-control form-control-sm" placeholder="ФИО" required></div>
+                <div class="col-md-2"><input type="text" name="pozyvnoy" class="form-control form-control-sm" placeholder="Позывной" required></div>
+                <div class="col-md-2"><input type="text" name="telefon" class="form-control form-control-sm" placeholder="Телефон"></div>
+                <div class="col-md-2"><input type="email" name="email" class="form-control form-control-sm" placeholder="Email"></div>
+                <div class="col-md-1"><input type="number" name="bonus" class="form-control form-control-sm" placeholder="Бонусы" value="0"></div>
+                <div class="col-md-2"><button class="btn btn-sm btn-tactical w-100">+ Добавить</button></div>
+            </form>
+            {% elif t_key == 'Sotrydnik' %}
+            <form action="{{ url_for('add_record', table_name='Sotrydnik') }}" method="POST" class="row g-2 mb-3">
+                <div class="col-md-4"><input type="text" name="fio" class="form-control form-control-sm" placeholder="ФИО" required></div>
+                <div class="col-md-3"><input type="text" name="doljnost" class="form-control form-control-sm" placeholder="Должность" required></div>
+                <div class="col-md-3"><input type="text" name="telefon" class="form-control form-control-sm" placeholder="Телефон"></div>
+                <div class="col-md-2"><button class="btn btn-sm btn-tactical w-100">+ Добавить</button></div>
+            </form>
+            {% elif t_key == 'Scenarii' %}
+            <form action="{{ url_for('add_record', table_name='Scenarii') }}" method="POST" class="row g-2 mb-3">
+                <div class="col-md-3"><input type="text" name="nazvanie" class="form-control form-control-sm" placeholder="Название" required></div>
+                <div class="col-md-3"><input type="text" name="tip_igry" class="form-control form-control-sm" placeholder="Тип игры"></div>
+                <div class="col-md-2"><input type="text" name="prodoljitelnost" class="form-control form-control-sm" placeholder="Длительность"></div>
+                <div class="col-md-2"><input type="text" name="vozrast" class="form-control form-control-sm" placeholder="Возраст (16+)"></div>
+                <div class="col-md-2"><button class="btn btn-sm btn-tactical w-100">+ Добавить</button></div>
+            </form>
+            {% elif t_key == 'IgrovayaSessiya' %}
+            <form action="{{ url_for('add_record', table_name='IgrovayaSessiya') }}" method="POST" class="row g-2 mb-3">
+                <div class="col-md-2"><input type="number" name="kod_scenariya" class="form-control form-control-sm" placeholder="Код сценария" required></div>
+                <div class="col-md-2"><input type="number" name="poligon" class="form-control form-control-sm" placeholder="№ Полигона" required></div>
+                <div class="col-md-3"><input type="text" name="data_vremya" class="form-control form-control-sm" placeholder="Дата и время" required></div>
+                <div class="col-md-3"><input type="number" name="stoimost" class="form-control form-control-sm" placeholder="Стоимость" required></div>
+                <div class="col-md-2"><button class="btn btn-sm btn-tactical w-100">+ В афишу</button></div>
+            </form>
+            {% elif t_key == 'TovarISnaryajenie' %}
+            <form action="{{ url_for('add_record', table_name='TovarISnaryajenie') }}" method="POST" class="row g-2 mb-3">
+                <div class="col-md-4"><input type="text" name="nazvanie" class="form-control form-control-sm" placeholder="Название" required></div>
+                <div class="col-md-2"><input type="text" name="kategoriya" class="form-control form-control-sm" placeholder="Категория"></div>
+                <div class="col-md-2"><input type="number" name="cena" class="form-control form-control-sm" placeholder="Цена" required></div>
+                <div class="col-md-2"><input type="number" name="ostatok" class="form-control form-control-sm" placeholder="Остаток" required></div>
+                <div class="col-md-2"><button class="btn btn-sm btn-tactical w-100">+ Добавить</button></div>
+            </form>
+            {% elif t_key == 'Postavwik' %}
+            <form action="{{ url_for('add_record', table_name='Postavwik') }}" method="POST" class="row g-2 mb-3">
+                <div class="col-md-4"><input type="text" name="nazvanie" class="form-control form-control-sm" placeholder="Название" required></div>
+                <div class="col-md-3"><input type="text" name="telefon" class="form-control form-control-sm" placeholder="Телефон"></div>
+                <div class="col-md-3"><input type="text" name="napravlenie" class="form-control form-control-sm" placeholder="Направление"></div>
+                <div class="col-md-2"><button class="btn btn-sm btn-tactical w-100">+ Добавить</button></div>
+            </form>
+            {% endif %}
+        {% endif %}
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-tactical table-sm">
+                <thead>
+                    <tr>
+                        {% for col in t_data['columns'] %}
+                        <th>{{ col }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in t_data['rows'] %}
+                    <tr>
+                        {% for cell in row %}
+                        <td>{{ cell }}</td>
+                        {% endfor %}
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="{{ t_data['columns']|length }}" class="text-center text-secondary">В таблице пока нет записей</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СК «ПЕРИМЕТР» // ТАКТИЧЕСКИЙ ТЕРМИНАЛ</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar mb-4">
+        <div class="container nav-flex">
+            <a class="navbar-brand" href="{{ url_for('index') }}">⌖ СК «ПЕРИМЕТР»</a>
+            <div class="navbar-nav">
+                <a class="nav-link" href="{{ url_for('index') }}">Афиша игр</a>
+                {% for t_key, t_info in allowed_tables.items() %}
+                    <a class="nav-link" href="{{ url_for('single_table', table_name=t_key) }}">{{ t_info['title'] }}</a>
+                {% endfor %}
+                {% if session.get('role') == 'admin' %}
+                    <a class="nav-link text-warning" href="{{ url_for('queries_view') }}">⚙ Запросы к БД</a>
+                {% endif %}
+            </div>
+            <div class="navbar-nav">
+                {% if session.get('username') %}
+                    <span class="badge">{{ '★ КОМАНДИР' if session.get('role') == 'admin' else '⚔ БОЕЦ' }}: {{ session.get('username') }}</span>
+                    <a class="btn btn-sm btn-outline-danger" href="{{ url_for('logout') }}">Выход</a>
+                {% else %}
+                    <a class="btn btn-sm btn-tactical" href="{{ url_for('login') }}">Вход</a>
+                    <a class="btn btn-sm btn-outline-warning" href="{{ url_for('register') }}">Регистрация</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
